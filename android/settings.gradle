@@ -1,5 +1,5 @@
 pluginManagement {
-    def flutterSdkPath = new File("/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk").getAbsolutePath()
+    def flutterSdkPath = System.getenv("FLUTTER_ROOT") ?: new File(System.properties["user.home"], ".flutter-sdk").absolutePath
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
